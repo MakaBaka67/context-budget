@@ -40,9 +40,10 @@ context-budget . --include 'src/**/*.py' --include 'README.md' --exclude 'src/ge
 
 Repeat `--include` to select files matching any of the patterns. With no
 includes, all eligible files are considered. `--exclude` is also repeatable
-and takes precedence. Both use the `.contextignore` matching rules. The
-usual ignores and built-in skips still apply, and filtering happens before
-ranking and budgeting.
+and takes precedence. Both use `.contextignore` glob syntax, but take
+positive patterns only: blank values, comments (`#`) and negations (`!`)
+are errors. The usual ignores and built-in skips still apply, and filtering
+happens before ranking and budgeting.
 
 Example manifest entry:
 

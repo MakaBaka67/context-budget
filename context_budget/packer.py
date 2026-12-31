@@ -59,8 +59,8 @@ def collect(root, *, include=(), exclude=()):
     """Return (candidates, dropped). Candidates carry text and tokens."""
     root = os.path.abspath(root)
     rules = IgnoreRules.from_files(root)
-    includes = IgnoreRules(include)
-    excludes = IgnoreRules(exclude)
+    includes = IgnoreRules.from_globs(include, "--include")
+    excludes = IgnoreRules.from_globs(exclude, "--exclude")
     candidates, dropped = [], []
 
     def drop(rel, reason):

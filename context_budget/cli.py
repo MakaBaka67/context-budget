@@ -3,6 +3,7 @@ import argparse
 import json
 import sys
 
+from .ignore import InvalidGlob
 from .packer import pack, render_manifest, render_markdown
 
 
@@ -32,7 +33,11 @@ def main(argv=None):
     if args.budget <= 0:
         parser.error("--budget must be positive")
 
-    result = pack(args.path, args.budget, include=args.include, exclude=args.exclude)
+    try:
+        result = pack(args.path, args.budget, include=args.include,
+                      exclude=args.exclude)
+    except InvalidGlob as exc:
+        parser.error(str(exc))
     output = (json.dumps(render_manifest(result), indent=2) + "\n"
               if args.json else render_markdown(result))
 
