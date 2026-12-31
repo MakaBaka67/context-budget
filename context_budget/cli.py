@@ -23,12 +23,16 @@ def main(argv=None):
                              "per-file tokens and what was dropped and why")
     parser.add_argument("-o", "--output", metavar="FILE",
                         help="Write output to FILE instead of stdout")
+    parser.add_argument("--include", action="append", default=[], metavar="GLOB",
+                        help="Select files matching any include glob (repeatable)")
+    parser.add_argument("--exclude", action="append", default=[], metavar="GLOB",
+                        help="Exclude matching files or directories (repeatable)")
     args = parser.parse_args(argv)
 
     if args.budget <= 0:
         parser.error("--budget must be positive")
 
-    result = pack(args.path, args.budget)
+    result = pack(args.path, args.budget, include=args.include, exclude=args.exclude)
     output = (json.dumps(render_manifest(result), indent=2) + "\n"
               if args.json else render_markdown(result))
 
